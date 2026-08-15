@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PocketGit — Privacy Policy</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f5f6f8;
+    --text: #1a1c20;
+    --muted: #5a6270;
+    --rule: #dfe2e8;
+    --accent: #653D0E;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111318;
+      --surface: #191c22;
+      --text: #e6e8ec;
+      --muted: #a8b0bf;
+      --rule: #2a2e37;
+      --accent: #FFDCBE;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 3rem 1.25rem 5rem;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 46rem; margin: 0 auto; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .4rem; letter-spacing: -.02em; }
+  h2 {
+    font-size: 1.15rem; margin: 2.75rem 0 .75rem;
+    padding-top: 1.25rem; border-top: 1px solid var(--rule);
+    letter-spacing: -.01em;
+  }
+  .effective { color: var(--muted); font-size: .9rem; margin: 0 0 2rem; }
+  .lede {
+    background: var(--surface); border-left: 3px solid var(--accent);
+    padding: 1rem 1.25rem; border-radius: 0 6px 6px 0; margin: 0 0 1rem;
+  }
+  ul { padding-left: 1.25rem; }
+  li { margin: .4rem 0; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .875em; background: var(--surface);
+    padding: .12em .4em; border-radius: 4px;
+  }
+  a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+  footer { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+
+  <h1>PocketGit — Privacy Policy</h1>
+  <p class="effective">Effective 15 August 2026</p>
+
+  <p class="lede">
+    <strong>PocketGit collects nothing.</strong> There is no account to create, no server
+    operated by the developer, and no analytics, crash reporting, advertising, or telemetry
+    of any kind in the app. Your credentials and your code stay on your device and travel
+    only to the Git provider you choose to sign in to.
+  </p>
+
+  <h2>Information the developer collects</h2>
+  <p>
+    None. PocketGit has no backend. The developer does not receive, store, process, or have
+    any access to your data, your access tokens, your repositories, or your usage of the app.
+    Nothing about how you use PocketGit is reported anywhere.
+  </p>
+
+  <h2>Your access token</h2>
+  <p>
+    To do anything useful, PocketGit needs an access token for GitHub or GitLab, which you
+    supply — either a personal access token you paste in, or one obtained through GitHub's
+    OAuth device flow.
+  </p>
+  <ul>
+    <li>The token is encrypted with AES/GCM under a key generated inside the <strong>Android
+        keystore</strong>. That key never leaves the device and cannot be extracted from it.</li>
+    <li>Only the encrypted ciphertext is written to app storage. A dump of the app's
+        preferences alone does not yield the token.</li>
+    <li>The stored token is explicitly excluded from Android cloud backup and from
+        device-to-device transfer, so it never leaves your handset.</li>
+    <li>Signing out erases it.</li>
+  </ul>
+
+  <h2>Data stored on your device</h2>
+  <p>PocketGit keeps a small amount of local configuration, all of it on-device only:</p>
+  <ul>
+    <li>your theme mode, accent seed, and dynamic-color preference;</li>
+    <li>your notification toggles;</li>
+    <li>the repository currently selected for the pull request and CI tabs;</li>
+    <li>the encrypted access token described above.</li>
+  </ul>
+  <p>
+    Repository contents, commits, diffs, and pull requests are fetched for display and are
+    not written to a local database.
+  </p>
+
+  <h2>Where your data goes</h2>
+  <p>
+    PocketGit talks to exactly one place: the Git provider you signed in to. Requests carry
+    your token so the provider can authenticate you, and identify the client with the
+    user-agent <code>PocketGit-Android</code>.
+  </p>
+  <ul>
+    <li><strong>GitHub</strong> — <code>api.github.com</code>, and the log and avatar hosts it
+        redirects to.</li>
+    <li><strong>GitLab</strong> — <code>gitlab.com</code>, or the self-managed GitLab host you
+        enter yourself.</li>
+  </ul>
+  <p>
+    Profile images are loaded directly from your provider's servers. Your use of GitHub or
+    GitLab through PocketGit is governed by that provider's own privacy policy, not this one.
+    No data is sent to the developer or to any third party.
+  </p>
+
+  <h2>Permissions</h2>
+  <p>PocketGit requests three Android permissions and no others:</p>
+  <ul>
+    <li><code>INTERNET</code> — to reach the GitHub or GitLab API.</li>
+    <li><code>ACCESS_NETWORK_STATE</code> — to tell a connectivity failure from an API error.</li>
+    <li><code>POST_NOTIFICATIONS</code> — to show workflow and review notifications, if you
+        turn them on.</li>
+  </ul>
+  <p>
+    There is no permission for location, contacts, camera, microphone, or device storage,
+    because the app has no use for any of them.
+  </p>
+
+  <h2>Background activity</h2>
+  <p>
+    If you enable notifications, PocketGit schedules a periodic background job that polls
+    your provider's API for the status of your CI runs, so it can alert you when one
+    finishes or fails. The poll goes to your provider and nowhere else. Turning the
+    notification settings off stops it.
+  </p>
+
+  <h2>Children</h2>
+  <p>
+    PocketGit is a developer tool intended for a general adult audience. It is not directed
+    at children and does not knowingly collect information from anyone.
+  </p>
+
+  <h2>Changes to this policy</h2>
+  <p>
+    If this policy changes, the revised version will be posted at this address with an
+    updated effective date. Material changes will also be noted in the app's release notes
+    on Google Play.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Questions about this policy or about PocketGit's handling of data:
+    <a href="mailto:manpreetsingh4501@gmail.com">manpreetsingh4501@gmail.com</a>
+  </p>
+
+  <footer>
+    PocketGit is developed by MSG Studios. Source code:
+    <a href="https://github.com/manpreetgugga/GitApp">github.com/manpreetgugga/GitApp</a>
+  </footer>
+
+</main>
+</body>
+</html>
